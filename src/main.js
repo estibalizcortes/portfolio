@@ -85,7 +85,7 @@ function boot(){
   const fx=createFX(r,scene,cam,lite);
 
   const world=createWorld(lite),room=createRoom(),air=createAir(lite),water=createTankWater();
-  const fiona=createFiona(),birds=createLovebirds(),fish=createGuppies(lite?16:22),px=createPixelRoom(),art=createPainting();
+  const fiona=createFiona(),birds=createLovebirds(),fish=createGuppies(45),px=createPixelRoom(),art=createPainting();
   water.group.position.set(.75,1.13,-2);fish.group.position.set(.75,1.13,-2);
   birds.group.position.set(2.15,1.75,-1.9);fiona.group.position.set(2.7,1.15,.7);fiona.group.rotation.y=-.12;fiona.group.scale.setScalar(1.25);
   scene.add(world.group,room.group,air.group,water.group,fish.group,birds.group,fiona.group);
@@ -199,7 +199,7 @@ function boot(){
     const near=(x,y)=>q>x&&q<y;
     ray.setFromCamera(sm,cam);
     if(near(1.2,4.2)||q<1.2){ // los guppies siguen el puntero
-      let at_=q>1.9&&q<3.4?home.set(Math.sin(ta*.23)*.16-.06,Math.sin(ta*.31)*.07,.02):undefined;if(t-lastMove<3&&near(1.5,3.6)){pl.set(V3(0,0,1),2);if(ray.ray.intersectPlane(pl,fishP)){at_=fish.group.worldToLocal(fishP);at_.set(clamp(at_.x,-.5,.5),clamp(at_.y,-.2,.2),0)}}
+      let at_=q>1.9&&q<3.4?home.set(Math.sin(ta*.23)*.06+.06,Math.sin(ta*.31)*.03+.04,M?-.04:-.085):undefined;if(t-lastMove<3&&near(1.5,3.6)){pl.set(V3(0,0,1),2);if(ray.ray.intersectPlane(pl,fishP)){at_=fish.group.worldToLocal(fishP);at_.set(clamp(at_.x,-.5,.5),clamp(at_.y,-.2,.2),0)}}
       fish.update(ta,dt,{attract:at_})}
     if(near(4.6,9.5)||q<1.5){excite=Math.max(near(5.6,6.6)?.35:0,excite-dt*.22);birds.update(ta,dt,{excite})}
     if(near(6.6,11.2)||q<1.5){spread+=(Math.max(spreadT,near(8.25,8.75)&&!calm?1:0)-spread)*(1-Math.exp(-dt*4.5));

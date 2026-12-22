@@ -579,12 +579,19 @@ function guppyGeometry() {
   return [body, mergeGeometries(fins)];
 }
 
-const GUPPY = [ // cuerpo, lomo, cola, borde, moteado
-  ['#e8792c', '#9c4a20', '#ff6a14', '#ffc23c', 0],
-  ['#4f7fa8', '#24406a', '#0a62ff', '#27e0ff', 0],
-  ['#d9849c', '#7a4a86', '#ff3f98', '#8e42e8', 0],
-  ['#e2b53a', '#86701f', '#ffd21e', '#ff8a12', 1],
-  ['#4fb9ae', '#1d6a70', '#12d6c4', '#9af5e4', 0],
+// Los guppies de verdad: dos machos, tres hembras y sus crías.
+// cuerpo, lomo, cola, borde, tipo (2 bicolor, 3 hembra translúcida, 4 cola de llama), escala
+const GUPPY = [
+  ['#8d9298', '#5d636b', '#0a5cff', '#1fb8ff', 2, 1.12],
+  ['#ff8a2a', '#c25a18', '#ff1c08', '#ffd21a', 4, 1.12],
+  ['#c3c9cc', '#8f979c', '#c9d0d2', '#dfe6e8', 3, 1.4],
+  ['#b9bfc0', '#868c8f', '#c2c8ca', '#d8dee0', 3, 1.3],
+  ['#cbcfcd', '#989e9c', '#d0d6d4', '#e4eae8', 3, 1.35],
+];
+const CRIAS = [
+  ['#c9cfd0', '#969da0', '#d0d6d8', '#e2e8ea', 3],
+  ['#bfc6ca', '#858d94', '#8fc4ee', '#b8e2ff', 3],
+  ['#d6cbbd', '#a2968a', '#f0b98a', '#ffd9a8', 3],
 ];
 
 export function createGuppies(n = 14) {
@@ -593,7 +600,7 @@ export function createGuppies(n = 14) {
   const cols = ['aBody', 'aBack', 'aTail', 'aEdge'].map(() => new Float32Array(n * 3));
   const spot = new Float32Array(n), phase = new Float32Array(n);
   for (let i = 0; i < n; i++) {
-    const g = GUPPY[i % GUPPY.length];
+    const g = GUPPY[i] || CRIAS[i % CRIAS.length];
     cols.forEach((a, k) => C(g[k]).toArray(a, i * 3));
     spot[i] = g[4];
     phase[i] = rand() * 6.28;
@@ -607,13 +614,14 @@ export function createGuppies(n = 14) {
   const material = (fin) => {
     const m = new THREE.MeshPhysicalMaterial({
       roughness: 0.32, metalness: 0.1, iridescence: 0.5, iridescenceIOR: 1.35, side: fin ? THREE.DoubleSide : THREE.FrontSide,
-      transparent: fin, depthWrite: !fin,
+      transparent: true, depthWrite: !fin,
     });
     m.onBeforeCompile = (sh) => {
       sh.vertexShader = `attribute vec3 aBody,aBack,aTail,aEdge; attribute float aSpot,aPhase;
         varying vec3 vBody,vBack,vTail,vEdge,vP; varying vec2 vU; varying float vSpot;\n` +
         sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
           vBody=aBody; vBack=aBack; vTail=aTail; vEdge=aEdge; vSpot=aSpot; vU=uv; vP=position;
+          ${fin ? 'if(aSpot>2.5&&aSpot<3.5){transformed.y*=mix(1.,.52,smoothstep(0.,-.012,position.z));transformed.z=position.z<-.01?-.01+(position.z+.01)*.5:position.z;}' : 'if(aSpot>2.5&&aSpot<3.5&&uv.x<=1.)transformed.y*=1.+.22*smoothstep(.2,.45,uv.x)*step(position.y,0.);'}
           float back = clamp((0.016 - position.z) / 0.05, 0.0, 1.2);
           transformed.x += sin(aPhase + position.z * 135.0) * back * back * 0.0095;
           ${fin ? 'transformed.y += sin(aPhase * 0.7 + position.y * 300.0) * back * back * 0.0018;' : ''}`);
@@ -622,15 +630,18 @@ export function createGuppies(n = 14) {
           float blot = sin(vP.z*820.0 + sin(vP.y*610.0)*2.0) * sin(vP.y*760.0 + sin(vP.z*530.0)*2.0);
           ${fin ? `
           float ray = 0.82 + 0.18 * sin(vU.y * 150.0);
-          diffuseColor.rgb = mix(vTail, vEdge, smoothstep(0.45, 0.95, vU.x)) * ray;
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.015,0.008,0.004), vSpot * step(0.3, blot));
-          diffuseColor.a = mix(0.96, 0.72, vU.x);
+          float lado = abs(vU.y*2.0-1.0), llama = step(3.5, vSpot);
+          float borde = mix(smoothstep(0.45, 0.95, vU.x), smoothstep(0.42, 0.8, max(lado, vU.x*0.92 + 0.07*sin(vU.y*26.0))), llama);
+          diffuseColor.rgb = mix(vTail, vEdge, borde) * ray;
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.015,0.008,0.004), step(0.5, vSpot) * step(vSpot, 1.5) * step(0.3, blot));
+          diffuseColor.a = mix(0.96, 0.72, vU.x) * (vSpot>2.5&&vSpot<3.5 ? 0.42 : 1.0);
           ` : `
           diffuseColor.rgb = mix(vBody, vBack, smoothstep(0.55, 0.95, vU.y));
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.75,0.72,0.66), smoothstep(0.35, 0.02, vU.y) * 0.6);
-          diffuseColor.rgb = mix(diffuseColor.rgb, vTail, smoothstep(0.55, 0.15, vU.x));
+          diffuseColor.rgb = mix(diffuseColor.rgb, vTail, vSpot>1.5&&vSpot<2.5 ? smoothstep(0.58, 0.44, vU.x) : smoothstep(0.55, 0.15, vU.x));
+          diffuseColor.a = vSpot>2.5&&vSpot<3.5&&vU.x<1.5 ? 0.6 : 1.0;
           diffuseColor.rgb *= 0.9 + 0.1 * sin(vU.x*130.0) * sin(vU.y*60.0);
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.015,0.008,0.004), vSpot * step(0.4, blot) * step(vU.x, 0.6));
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.015,0.008,0.004), step(0.5, vSpot) * step(vSpot, 1.5) * step(0.4, blot) * step(vU.x, 0.6));
           if (vU.x > 1.5) diffuseColor.rgb = mix(vec3(0.75,0.6,0.25), vec3(0.006), smoothstep(0.66, 0.74, vU.y));
           `}`)
           .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
@@ -641,12 +652,13 @@ export function createGuppies(n = 14) {
   };
   const body = instanced(bodyGeo, material(false), n, group), fins = instanced(finGeo, material(true), n, group);
   fins.castShadow = false;
+  body.renderOrder = fins.renderOrder = 3; // después del fondo de agua (1-2) y antes de las burbujas (4)
 
   const HALF = V(0.575, 0.25, 0.18), LIM = V(HALF.x - 0.045, HALF.y - 0.025, HALF.z - 0.04);
   const fish = Array.from({ length: n }, (_, i) => {
     const p = V((rand() - 0.5) * 0.8, (rand() - 0.5) * 0.32, (rand() - 0.5) * 0.22);
     const v = V(rand() < 0.5 ? -1 : 1, (rand() - 0.5) * 0.2, (rand() - 0.5) * 0.6).setLength(0.05);
-    return { p, v, q: new THREE.Quaternion().setFromUnitVectors(ZAXIS, v.clone().normalize()), s: 0.85 + rand() * 0.3, k: rand() * 100, i };
+    return { p, v, q: new THREE.Quaternion().setFromUnitVectors(ZAXIS, v.clone().normalize()), s: GUPPY[i] ? GUPPY[i][5] : 0.24 + rand() * 0.2, k: rand() * 100, i };
   });
   const acc = V(), tmp = V(), school = V(), fwd = V(), euler = new THREE.Euler(0, 0, 0, 'YXZ');
 
@@ -657,16 +669,17 @@ export function createGuppies(n = 14) {
       acc.set(Math.sin(t * 0.9 + f.k), Math.sin(t * 0.7 + f.k * 2) * 0.45, Math.sin(t * 1.1 + f.k * 3)).multiplyScalar(0.06);
       acc.addScaledVector(tmp.copy(school).sub(f.p), 0.1);
       for (const g of fish) {
-        if (g === f) continue;
+        if (g === f || (f.i < 5 && g.i >= 5)) continue; // los adultos no se apartan de las crías
         const d = f.p.distanceTo(g.p);
         if (d < 0.085) acc.addScaledVector(tmp.copy(f.p).sub(g.p), (0.085 - d) * 30 / (d + 0.01) * 0.2);
         else if (d < 0.22) acc.addScaledVector(tmp.copy(g.v).sub(f.v), 0.12);
       }
       if (state.attract) { // curiosidad: cada uno orbita a su distancia
         tmp.copy(state.attract).clamp(S.copy(LIM).negate(), LIM);
-        tmp.x += Math.sin(f.k + t * 0.8) * 0.07;
-        tmp.y += Math.cos(f.k * 2 + t * 0.6) * 0.05;
-        acc.addScaledVector(tmp.sub(f.p), 0.9);
+        const o = f.i < 5 ? 1 : 3;
+        tmp.x += Math.sin(f.i * 1.26 + t * 0.35) * 0.1 * o;
+        tmp.y += Math.cos(f.i * 1.26 + t * 0.35) * 0.06 * o;
+        acc.addScaledVector(tmp.sub(f.p), f.i < 5 ? 1.3 : 0.5);
       }
       for (const a of ['x', 'y', 'z']) { // cristales
         const margin = a === 'x' ? 0.14 : 0.08, over = Math.abs(f.p[a] + f.v[a] * 0.8) - (LIM[a] - margin);
