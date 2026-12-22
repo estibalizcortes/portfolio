@@ -5,7 +5,7 @@ Mi habitación convertida en currículum: una escena 3D que flota sobre el río 
 - **Acuario:** sobre mí. La cámara entra en el agua y los guppies siguen al ratón.
 - **Escritorio:** tecnologías. El portátil ejecuta la primera versión de la web, en pixel art, y se puede jugar.
 - **Jaula de agapornis:** experiencia.
-- **Fiona, mi Pionus:** FITona, mi proyecto personal.
+- **Fiona, mi *Pionus senilis*:** FITona, mi proyecto personal.
 - **Estantería, caballete y puerta:** formación, aficiones y contacto.
 
 El botón «CV en texto» muestra el currículum en una página lista para imprimir. También se abre si el navegador no tiene WebGL.

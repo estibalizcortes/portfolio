@@ -527,13 +527,13 @@ export function createRoom() {
       for (let k = 0; k <= 6; k++) { const q = k / 6 * PI / 2 * .94; pts.push(at(c * cos(q), yd + sin(q) * (top - yd), s * cos(q))); }
       add(tube(pts, .0038, 36, 5), M.brass);
     }
-    for (const [y, r, t] of [[y0 + .065, R, .009], [1.68, R, .006], [yd, R, .009], [yd + .2, R * .72, .005]]) add(tor(r, t, 6, 56), M.brass, at(0, y), [PI / 2, 0, 0]);
+    for (const [y, r, t] of [[y0 + .065, R, .009], [1.765, R, .006], [yd, R, .009], [yd + .2, R * .72, .005]]) add(tor(r, t, 6, 56), M.brass, at(0, y), [PI / 2, 0, 0]);
     add(cyl(.06, .075, .035, 20), M.brass, at(0, top - .012));
     add(sph(.028), M.brass, at(0, top + .015));
     add(tor(.032, .008, 8, 24), M.brass, at(0, top + .06));
     // puertecita arqueada
-    add(tube([at(-.11, 1.37, .37), at(-.11, 1.56, .374), at(-.07, 1.63, .385), at(0, 1.66, .39), at(.07, 1.63, .385), at(.11, 1.56, .374), at(.11, 1.37, .37)], .008, 30, 6), M.brass);
-    add(sph(.015), M.brass, at(.11, 1.49, .385));
+    add(tube([at(-.1, 1.34, .37), at(-.1, 1.44, .374), at(-.065, 1.5, .385), at(0, 1.525, .39), at(.065, 1.5, .385), at(.1, 1.44, .374), at(.1, 1.34, .37)], .008, 30, 6), M.brass);
+    add(sph(.015), M.brass, at(.1, 1.42, .385));
     // perchas
     for (const [y, oz] of [[1.55, .08], [1.85, -.1]]) {
       const h = Math.sqrt(R * R - oz * oz);

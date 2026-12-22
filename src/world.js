@@ -61,6 +61,13 @@ export function createWorld(lite){
   const box=(x,y,w,h)=>poly([[x-w/2,y],[x+w/2,y],[x+w/2,y+h],[x-w/2,y+h]]);
   const giralda=(x,k)=>[box(x,B,1.5*k,6.2*k),box(x,B+6.2*k,1.7*k,.16*k),box(x,B+6.3*k,1.36*k,1.15*k),box(x,B+7.45*k,1.5*k,.12*k),box(x,B+7.5*k,.92*k,.8*k),box(x,B+8.3*k,.62*k,.6*k),
     poly([[x-.36*k,B+8.9*k],[x+.36*k,B+8.9*k],[x+.08*k,B+9.5*k],[x-.08*k,B+9.5*k]]),poly([[x-.09*k,B+9.4*k],[x+.09*k,B+9.4*k],[x+.13*k,B+9.8*k],[x+.02*k,B+10.15*k],[x-.05*k,B+9.8*k]])];
+  // huecos y paños de la Giralda: balcones centrales, sebka a los lados y arcos del campanario
+  const arco=(x,y,w,h)=>{const s=poly([[x-w/2,y],[x+w/2,y],[x+w/2,y+h-w/2]]);s.absarc(x,y+h-w/2,w/2,0,Math.PI);return s};
+  const sebka=(x,k)=>{const o=[];
+    for(let f=0;f<4;f++){const y=B+(1.3+f*1.22)*k;o.push(arco(x-.13*k,y,.17*k,.62*k),arco(x+.13*k,y,.17*k,.62*k),box(x,y-.1*k,.62*k,.05*k));
+      for(const s of[-1,1])for(let r=0;r<4;r++)for(let c=0;c<2;c++){const a=x+s*(.42+c*.16)*k,b=y+(r+.5*(c%2))*.2*k,d=.055*k;o.push(poly([[a-d,b+d*1.5],[a,b],[a+d,b+d*1.5],[a,b+d*3]]))}}
+    for(const a of[-.45,-.15,.15,.45])o.push(arco(x+a*k,B+6.5*k,.18*k,.72*k));
+    for(const a of[-.27,0,.27])o.push(arco(x+a*k,B+7.65*k,.14*k,.48*k));o.push(arco(x,B+8.38*k,.2*k,.4*k));return o};
   const oro=(x,k)=>{const o=[box(x,B,2.2*k,2.7*k),box(x,B+2.9*k,1.1*k,1.2*k),box(x,B+4.1*k,.6*k,.55*k)];for(let i=0;i<7;i++)o.push(box(x-1*k+i*.333*k,B+2.7*k,.2*k,.26*k));const s=new THREE.Shape();s.absarc(x,B+4.65*k,.3*k,0,Math.PI);o.push(s);return o};
   const palm=(x,h)=>{const o=[poly([[x-.05,B],[x+.05,B],[x+.12,B+h],[x+.04,B+h]])];for(let i=0;i<9;i++){const a=-.5+i/8*4.14,l=.75+R()*.25,cx=x+.08,cy=B+h;const s=new THREE.Shape();s.moveTo(cx,cy);s.quadraticCurveTo(cx+Math.cos(a)*l*.6,cy+Math.sin(a)*l*.6+.28,cx+Math.cos(a)*l,cy+Math.sin(a)*l-.18);s.quadraticCurveTo(cx+Math.cos(a)*l*.55,cy+Math.sin(a)*l*.55+.1,cx,cy-.05);o.push(s)}return o};
   const roofs=(lo,hi,w)=>{const o=[];for(let x=-60;x<60;){const bw=1.2+R()*2.4,h=lo+R()*(hi-lo);const t=R();
@@ -69,7 +76,7 @@ export function createWorld(lite){
         if(t>.7&&t<.76){const s=new THREE.Shape();s.absarc(x+bw/2,B+h,bw*.32,0,Math.PI);o.push(s,box(x+bw/2,B+h+bw*.3,.08,.7))}}
       x+=bw*w}return o};
   const bridge=x0=>{const o=[];for(let i=0;i<4;i++){const x=x0+i*5,s=poly([[x,B-.1],[x,B+1.35],[x+5,B+1.35],[x+5,B-.1],[x+4.75,B-.1]]);s.absellipse(x+2.5,B-.1,2.25,1.15,0,Math.PI,false);o.push(s);for(let k=0;k<6;k++)o.push(box(x+.4+k*.84,B+1.35,.05,.3))}o.push(box(x0+10,B+1.62,20,.06));return o};
-  const layers=[[-46,.60,[...roofs(1.6,3.4,.98),...giralda(-10.5,1.18),...giralda(15.4,.0001)]],[-33,.38,[...roofs(1,2.4,.97),...oro(13.5,1.05),...palm(4,3.6),...palm(5.1,3),...palm(-15,3.5)]],[-23,.16,[...roofs(.35,1.15,1.05).filter((_,i)=>i%3),...bridge(-21),...palm(8.6,3),...palm(9.5,2.4),...palm(-2.2,2.7)]]];
+  const layers=[[-46,.60,[...roofs(1.6,3.4,.98),...giralda(15.4,.0001)]],[-44,.4,giralda(-9.6,1.75)],[-43.9,.16,sebka(-9.6,1.75)],[-33,.38,[...roofs(1,2.4,.97),...oro(13.5,1.05),...palm(4,3.6),...palm(5.1,3),...palm(-15,3.5)]],[-23,.16,[...roofs(.35,1.15,1.05).filter((_,i)=>i%3),...bridge(-21),...palm(8.6,3),...palm(9.5,2.4),...palm(-2.2,2.7)]]];
   layers.forEach(([z,haze,shapes],i)=>{
     const m=new THREE.Mesh(new THREE.ShapeGeometry(shapes,10),new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{...U,haze:{value:haze}},
       vertexShader:`varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,

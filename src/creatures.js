@@ -418,14 +418,16 @@ export function createFiona() {
 /* ---------- Agapornis ---------- */
 const LOVE_ST = FIONA_ST.map(([zb, yb, zf, yf, w], i) => [zb, yb, zf, yf, w * (i > 5 ? 1.2 : 1.12)]);
 const LOVE = [ // cuerpo, cuerpo claro, cara, cara2, obispillo, vuelo
-  { name: 'Zipi', body: '#55a83c', light: '#8cc63f', face: '#ffb47a', crown: '#ff7a38', rump: '#1d86c4', tip: '#1d4f86' },
-  { name: 'Zape', body: '#3f9a44', light: '#7abb45', face: '#ffbc86', crown: '#ff8a40', rump: '#2277c0', tip: '#27466f' },
+  // personata azul: máscara oscura y collar claro; Zipi y Zape son de talla grande
+  { name: 'Zipi', body: '#1f55b8', light: '#3f7fd8', face: '#e9eef2', crown: '#1b1d26', rump: '#1a3f96', tip: '#14265e', mask: true, size: 1.2 },
+  { name: 'Zape', body: '#3f9a44', light: '#7abb45', face: '#ffbc86', crown: '#ff8a40', rump: '#2277c0', tip: '#27466f', size: 1.2 },
   { name: 'Franki', body: '#62b7b2', light: '#9ad6cc', face: '#ffe0c8', crown: '#ffc4a0', rump: '#4a7fd0', tip: '#2f5585' },
   { name: 'Loli', body: '#7fb436', light: '#c2d24a', face: '#ffb866', crown: '#ff702c', rump: '#1b90c8', tip: '#275a7a' },
 ];
 const loveColor = (v) => {
-  const k = Object.fromEntries(Object.entries(v).filter(([n]) => n !== 'name').map(([n, h]) => [n, C(h)]));
+  const k = Object.fromEntries(Object.entries(v).filter(([, h]) => typeof h === 'string' && h[0] === '#').map(([n, h]) => [n, C(h)]));
   return (s, front, r) => {
+    if (v.mask && s + r * 0.3 > 7.1) return k.crown.clone().offsetHSL(0, 0, r * 0.03);
     let c, gain = 1; // ganancia HDR tras offsetHSL (que no admite valores >1)
     if (s + r * 0.3 > 9.1 || (s > 8 && front > 0.5)) { c = k.crown; gain = 1.25; }
     else if (s + r * 0.3 > 5.95 && front > 0.05 - Math.max(0, s - 6.5) * 0.25) { c = k.face; gain = 1.5; }
@@ -465,7 +467,7 @@ export function createLovebirds() {
     const perch = i < 2 ? 0 : 1, side = i % 2 ? 1 : -1;
     const holder = new THREE.Group();
     holder.name = v.name;
-    holder.scale.setScalar(SCALE);
+    holder.scale.set(1.06, 1, 1.06).multiplyScalar(v.size ? SCALE * v.size : SCALE);
     holder.add(b.group);
     group.add(holder);
     const rand = rng(77 + i * 131);
@@ -485,13 +487,13 @@ export function createLovebirds() {
         const r = l.rand();
         l.until = t + (0.8 + l.rand() * 2.6) * (1 - 0.65 * ex);
         l.mode = r < 0.28 ? 'preen' : r < 0.55 + ex * 0.3 ? 'hop' : r < 0.75 ? 'turn' : r < 0.88 ? 'cuddle' : 'idle';
-        const inward = -l.side; // hacia la pareja
+        const min = l.perch ? 0.066 : 0.084, inward = -l.side; // hacia la pareja
         if (l.mode === 'hop' || l.mode === 'cuddle') {
-          const gap = l.mode === 'cuddle' ? 0.066 : 0.09 + l.rand() * 0.15;
+          const gap = l.mode === 'cuddle' ? min : 0.09 + l.rand() * 0.15;
           l.from = l.x;
           // cada ave se queda en su lado de la percha, así nunca se cruzan
           l.to = l.side * clamp(l.side * (mate.to + l.side * gap), 0.04, 0.15);
-          if (l.side * (l.to - mate.to) < 0.066) l.to = mate.to + l.side * 0.066;
+          if (l.side * (l.to - mate.to) < min) l.to = mate.to + l.side * min;
           l.hop = 0;
           l.yawGoal = inward * (0.35 + l.rand() * 0.8);
         } else if (l.mode === 'turn') l.yawGoal = l.rand() < 0.65 ? inward * (0.7 + l.rand() * 0.6) : (l.rand() - 0.5) * 1.4;
