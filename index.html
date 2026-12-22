@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La habitación de Estíbaliz Cortés García</title>
+<meta name="claude:search" content="Portfolio interactivo en 3D de una desarrolladora full-stack: una habitación que flota sobre el río en Sevilla y pasa de amanecer a noche al bajar por la página. La cámara entra en el acuario, se acerca al portátil, a la jaula de agapornis, a la loro Fiona, a la estantería, al caballete y a la puerta; cada objeto es una sección del CV. Incluye CV en texto y el juego pixel art original.">
+<meta name="description" content="Portfolio de Estíbaliz Cortés García, desarrolladora full-stack en Sevilla.">
+<meta name="theme-color" content="#17131b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<noscript><style>#gl,#menu,.modo,.act,.solo3d{display:none!important}body{background:#17131b}main{display:none!important}#curriculum{display:block!important}.txt{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+  <a class="yo" href="#inicio">Estíbaliz Cortés</a>
+  <nav aria-label="Secciones"><a data-nav href="#sobremi">Sobre mí</a><a data-nav href="#tecnologias">Tecnologías</a><a data-nav href="#experiencia">Experiencia</a><a data-nav href="#fitona">FITona</a><a data-nav href="#formacion">Formación</a><a data-nav href="#aficiones">Aficiones</a><a data-nav href="#contacto">Contacto</a></nav>
+  <span class="hora" title="Hora en la habitación"><span id="hora">07:10</span></span>
+  <button class="modo" type="button">CV en texto</button>
+  <button id="menu" type="button">Índice</button>
+</header>
+<main>
+  <section id="inicio" class="l">
+    <div class="hero">
+      <h1>Estíbaliz Cortés García</h1>
+      <p>Desarrolladora full-stack en Sevilla. Angular, TypeScript, Java y Quarkus.</p>
+      <p class="solo3d">Esta es mi habitación. Baja para recorrerla o toca un objeto.</p>
+      <a class="act" href="#sobremi">Entrar</a>
+    </div>
+  </section>
+  <section id="sobremi" class="l">
+    <div class="txt">
+      <h2>Sobre mí</h2>
+      <p>Desarrolladora full-stack en Sevilla. Frontend con Angular y TypeScript, backend con Java 21 y Quarkus, APIs REST y bases de datos Oracle y PostgreSQL. Aprendo tecnologías nuevas por mi cuenta.</p>
+      <p>Desde niña soy quien arregla lo técnico en casa, del ordenador y la impresora al wifi. Aprendí a base de prueba y error: desmontar, probar y no soltarlo hasta que funciona.</p>
+      <p>Soy perfeccionista: me gusta dejar las cosas bien hechas y cuidar los detalles. A veces también es mi punto débil, porque tiendo a pulir más de lo que se pide.</p>
+      <p>Me cuesta quedarme mirando cuando alguien necesita ayuda, sean personas o animales.</p>
+      <p class="fun">Los peces del acuario son guppies. También los tengo en mi habitación de verdad: me encanta pasar tiempo viéndolos, me parece muy relajante.</p>
+    </div>
+  </section>
+  <section id="tecnologias" class="r">
+    <div class="txt">
+      <h2>Tecnologías</h2>
+      <ul>
+        <li><b>Frontend:</b> Angular, TypeScript, JavaScript, HTML, SCSS</li>
+        <li><b>Backend:</b> Java 21, Quarkus, APIs REST. Nociones de Spring Boot</li>
+        <li><b>Datos:</b> Oracle, PostgreSQL</li>
+        <li><b>Herramientas:</b> Docker, Maven, npm, Git, GitLab, GitHub, VS Code</li>
+      </ul>
+      <p class="fun">Me encanta pasar mi tiempo entre tecnología: creo que, poco a poco, está cambiando el futuro.</p>
+      <p><button class="act lleno" id="jugar" type="button">Jugar en la habitación original</button></p>
+    </div>
+  </section>
+  <section id="experiencia" class="l">
+    <div class="txt">
+      <h2>Experiencia</h2>
+      <p class="meta"><b>Desarrolladora de software</b> · Soltel Soluciones Informáticas S.L., Sevilla · 03/2024 – actualidad</p>
+      <ul>
+        <li>Desarrollo y mantenimiento de aplicaciones web con Angular, TypeScript y SCSS.</li>
+        <li>Servicios backend con Java y Quarkus y APIs REST, integrados con Oracle y PostgreSQL.</li>
+        <li>Desarrollo de visores cartográficos.</li>
+        <li>Corrección de incidencias en código heredado de más de diez años, incluso en lenguajes que no conocía, aprendiendo sobre la marcha.</li>
+        <li>Corrección de errores, mejora de funcionalidades y despliegue en servidores, con Git, GitLab, Maven y Docker, en un equipo ágil.</li>
+      </ul>
+      <p class="meta"><b>Otras experiencias</b></p>
+      <ul>
+        <li><b>Monitora de natación infantil y socorrista</b> · 4 veranos, entre ellos 2023 (Aqua Nera S.L.) y 2024 (Gofand Siglo XXI S.L.). Grupos de 3 a 12 años y hasta 40 niños a la vez: natación, seguridad acuática y primeros auxilios. Actividades distintas cada día para que perdieran el miedo al agua; aún hoy hay familias que me lo agradecen.</li>
+        <li><b>Camarera</b> · bar céntrico, desayunos y tardes, durante el Bachillerato y el primer año de carrera. Trato diario con clientes.</li>
+        <li><b>Voluntariado en San Luis, Missouri (EE. UU.)</b> · un año, repartido en varias estancias y siempre sin remuneración, para aprender inglés. En el Zoo, cuidado y alimentación de animales; en el Museo de Ciencias, apoyo en actividades educativas; en la YMCA, monitora de niños en un campamento. Me desenvolví sola en ese idioma y aprendí a resolver imprevistos: vuelos cancelados, escalas de varios días y gestiones con aerolíneas.</li>
+      </ul>
+      <p class="fun">Los agapornis de la jaula son Zipi, Zape, Franki y Loli.</p>
+      
+    </div>
+  </section>
+  <section id="fitona" class="r">
+    <div class="txt">
+      <h2>FITona</h2>
+      <p class="meta"><b>Proyecto personal</b></p>
+      <p>App full-stack propia para organizar el día a día, con módulos de comida, trabajo, economía y deporte. Backend en Java y Quarkus, frontend en Angular, PostgreSQL en Neon y despliegue en Render.</p>
+      <p class="fun">Fiona, la Pionus de la percha, es la mascota de la app.</p>
+      <p><button class="act" id="alas" type="button">Que Fiona abra las alas</button></p>
+    </div>
+  </section>
+  <section id="formacion" class="l">
+    <div class="txt">
+      <h2>Formación e idiomas</h2>
+      <ul>
+        <li><b>Técnico Superior en Desarrollo de Aplicaciones Web</b> · IES Almudeyne, Los Palacios y Villafranca · 2023 – 2025</li>
+        <li><b>Ingeniería Civil</b> · hice el primer año y aprobé varias asignaturas. Lo dejé porque no era lo que me gustaba.</li>
+        <li><b>Bachillerato de Ciencias y Selectividad</b> · IES Marismas, Los Palacios y Villafranca · 2019 – 2022</li>
+      </ul>
+      <p class="hito">Un año viviendo en San Luis, Missouri (Estados Unidos)</p>
+      <ul>
+        <li><b>Inglés:</b> niveles B1 y B2 certificados por la Escuela Oficial de Idiomas, con 6 años estudiando allí.</li>
+        <li><b>Italiano:</b> lo aprendo por mi cuenta con Duolingo. Llevo más de 600 días de racha.</li>
+        <li><b>Español:</b> nativo.</li>
+      </ul>
+      <p class="fun">Me gusta leer, sobre todo libros de romance, de deportes y de fantasía.</p>
+    </div>
+  </section>
+  <section id="aficiones" class="r">
+    <div class="txt">
+      <h2>Aficiones</h2>
+      <ul>
+        <li><b>Salir a correr.</b> Es mi ratito: suelo correr alrededor de una hora al día y me relaja mucho.</li>
+        <li><b>Bachata.</b> Este año empecé un curso de iniciación y estoy muy contenta: ya me sé los pasos básicos y, como me dejo llevar, puedo bailar con gente que sabe más.</li>
+        <li><b>Rutas en moto.</b> Algún domingo, para terminar la semana tranquila.</li>
+        <li><b>Manualidades.</b> Diamond painting, cuadros por números, pulseras, collares… Cuando tengo un rato libre y no sé qué hacer, me pongo con una y me relaja.</li>
+      </ul>
+      <p class="fun solo3d">Este lienzo se pinta mientras bajas. También puedes pintar tú encima.</p>
+      <p><button class="act" id="limpiar" type="button">Empezar el cuadro de nuevo</button></p>
+    </div>
+  </section>
+  <section id="contacto" class="l">
+    <div class="txt">
+      <h2>Contacto</h2>
+      <p>Si quieres hablar de un proyecto o de una colaboración, escríbeme.</p>
+      <ul class="vias">
+        <li><a href="mailto:estibalizcortes@gmail.com">estibalizcortes@gmail.com</a></li>
+        <li><a href="https://wa.me/34603666179" target="_blank" rel="noopener">WhatsApp: 603 666 179</a></li>
+        <li><a href="https://www.linkedin.com/in/estibaliz-cortes-garcia" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/estibalizcortes" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<article id="curriculum" aria-label="Currículum en texto">
+  <h1>Estíbaliz Cortés García</h1>
+  <p class="puesto">Desarrolladora full-stack · Angular, TypeScript, Java y Quarkus</p>
+  <p class="datos">Sevilla · Remoto · <a href="mailto:estibalizcortes@gmail.com">estibalizcortes@gmail.com</a> · <a href="https://wa.me/34603666179" target="_blank" rel="noopener">603 666 179</a> · <a href="https://www.linkedin.com/in/estibaliz-cortes-garcia" target="_blank" rel="noopener">linkedin.com/in/estibaliz-cortes-garcia</a> · <a href="https://github.com/estibalizcortes" target="_blank" rel="noopener">github.com/estibalizcortes</a></p>
+  <p class="nover"><button class="act lleno" id="imprimir" type="button">Imprimir o guardar en PDF</button></p>
+
+  <h2>Perfil</h2>
+  <p>Desarrolladora full-stack en activo desde marzo de 2024. Trabajo en aplicaciones web de principio a fin: interfaz con Angular, servicios con Java y Quarkus, bases de datos Oracle y PostgreSQL y despliegue en servidores. Tengo experiencia manteniendo código heredado de más de diez años y aprendo por mi cuenta las tecnologías que hacen falta. Soy responsable, cuido los detalles y no suelto un problema hasta resolverlo.</p>
+
+  <h2>Experiencia en desarrollo</h2>
+  <h3>Desarrolladora de software <span>03/2024 – actualidad</span></h3>
+  <p class="meta">Soltel Soluciones Informáticas S.L., Sevilla</p>
+  <ul>
+    <li>Desarrollo y mantenimiento de aplicaciones web con Angular, TypeScript y SCSS.</li>
+    <li>Servicios backend con Java y Quarkus y APIs REST, integrados con Oracle y PostgreSQL.</li>
+    <li>Desarrollo de visores cartográficos.</li>
+    <li>Corrección de incidencias en código heredado de más de diez años, incluso en lenguajes que no conocía.</li>
+    <li>Mejora de funcionalidades y despliegue en servidores con Git, GitLab, Maven y Docker.</li>
+    <li>Trabajo en un equipo ágil.</li>
+  </ul>
+
+  <h2>Proyecto personal</h2>
+  <h3>FITona <span>en desarrollo</span></h3>
+  <p class="meta">Angular, TypeScript, Ionic, Capacitor, Java, Quarkus, Flyway, PostgreSQL, Oracle</p>
+  <ul>
+    <li>Aplicación full-stack propia para organizar el día a día, con módulos de comida, trabajo, economía y deporte.</li>
+    <li>Aplicación web instalable (PWA), con base de datos PostgreSQL en Neon y despliegue en Render.</li>
+    <li>Migraciones de base de datos versionadas con Flyway.</li>
+    <li>Integración de IA (Gemini) en la que la IA propone, la aplicación calcula y la persona confirma.</li>
+  </ul>
+
+  <h2>Tecnologías</h2>
+  <dl>
+    <dt>Frontend</dt><dd>Angular, TypeScript, JavaScript, HTML, SCSS</dd>
+    <dt>Backend</dt><dd>Java 21, Quarkus, APIs REST. Nociones de Spring Boot</dd>
+    <dt>Bases de datos</dt><dd>Oracle, PostgreSQL</dd>
+    <dt>Herramientas</dt><dd>Docker, Maven, npm, Git, GitLab, GitHub, VS Code</dd>
+    <dt>Forma de trabajo</dt><dd>Metodologías ágiles, desarrollo asistido por IA</dd>
+  </dl>
+
+  <h2>Formación</h2>
+  <h3>Técnico Superior en Desarrollo de Aplicaciones Web <span>2023 – 2025</span></h3>
+  <p class="meta">IES Almudeyne, Los Palacios y Villafranca</p>
+  <h3>Ingeniería Civil</h3>
+  <p class="meta">Primer año, con varias asignaturas aprobadas</p>
+  <h3>Bachillerato de Ciencias y Selectividad <span>2019 – 2022</span></h3>
+  <p class="meta">IES Marismas, Los Palacios y Villafranca</p>
+
+  <h2>Idiomas</h2>
+  <dl>
+    <dt>Español</dt><dd>Nativo</dd>
+    <dt>Inglés</dt><dd>B1 y B2 certificados por la Escuela Oficial de Idiomas (6 años de estudio). Un año viviendo en San Luis, Missouri (Estados Unidos)</dd>
+    <dt>Italiano</dt><dd>En aprendizaje por mi cuenta, con más de 600 días seguidos de práctica</dd>
+  </dl>
+
+  <h2>Otras experiencias</h2>
+  <ul>
+    <li><b>Voluntariado en San Luis, Missouri (EE. UU.).</b> Un año, repartido en varias estancias: Zoo, Museo de Ciencias y campamento infantil de la YMCA, siempre en inglés.</li>
+    <li><b>Monitora de natación infantil y socorrista.</b> Cuatro veranos, con grupos de hasta 40 niños: responsabilidad, comunicación y primeros auxilios.</li>
+    <li><b>Camarera.</b> Trato diario con clientes mientras estudiaba.</li>
+  </ul>
+</article>
+<div id="tip" aria-hidden="true"></div>
+<dialog id="indice" aria-label="Índice"><ol><li><a href="#sobremi"><span>Sobre mí</span><small>09:30</small></a></li><li><a href="#tecnologias"><span>Tecnologías</span><small>12:45</small></a></li><li><a href="#experiencia"><span>Experiencia</span><small>17:00</small></a></li><li><a href="#fitona"><span>FITona</span><small>19:40</small></a></li><li><a href="#formacion"><span>Formación</span><small>20:45</small></a></li><li><a href="#aficiones"><span>Aficiones</span><small>21:40</small></a></li><li><a href="#contacto"><span>Contacto</span><small>23:20</small></a></li></ol><button class="modo act" type="button">CV en texto</button><form method="dialog"><button class="act">Cerrar</button></form></dialog>
+<dialog id="juego" aria-label="La habitación original en pixel art">
+  <canvas id="pix" width="192" height="144" tabindex="0" role="img" aria-label="Habitación en pixel art. Muévete con las flechas o tocando el suelo."></canvas>
+  <div class="pie"><p>Toca el suelo o usa las flechas. Acércate a un objeto para ver su sección.</p><button id="zona" class="act" type="button" hidden></button><form method="dialog"><button class="act">Salir</button></form></div>
+</dialog>
+<script src="app.js" defer></script>
+</body>
+</html>

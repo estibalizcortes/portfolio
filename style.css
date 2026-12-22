@@ -1,0 +1,105 @@
+:root{--night:#17131b;--paper:#fff3ea;--soft:#dccbd0;--rasp:#b3304f;--rose:#ffb3c1;--serif:"Young Serif",Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--night);overflow-x:clip;scrollbar-color:#6a4a58 transparent}
+body{margin:0;color:var(--paper);font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
+.ready #gl{opacity:1}
+a{color:var(--rose)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:4px}
+::selection{background:var(--rasp);color:#fff}
+
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:1.5rem;padding:max(1.1rem,env(safe-area-inset-top)) clamp(1.1rem,3.4vw,3rem) 2.6rem;background:linear-gradient(rgba(23,19,27,.88),rgba(23,19,27,.6) 45%,rgba(23,19,27,0));pointer-events:none}
+header>*{pointer-events:auto}
+header a,header button{color:var(--paper);text-decoration:none;font:500 .95rem Figtree,system-ui,sans-serif}
+.yo{font-family:var(--serif)!important;font-size:1.12rem!important;white-space:nowrap;margin-right:auto}
+nav{display:flex;gap:clamp(.8rem,1.6vw,1.5rem)}
+nav a{padding:.4rem 0;opacity:.8;background:linear-gradient(var(--rose),var(--rose)) 0 100%/0 2px no-repeat;transition:background-size .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+nav a:hover,nav a[aria-current]{opacity:1;background-size:100% 2px}
+.hora{font-variant-numeric:tabular-nums;font-family:var(--serif);min-width:3.2em;text-align:right}
+header button,.act{border:1.5px solid rgba(255,243,234,.55);background:rgba(23,19,27,.35);border-radius:99px;padding:.5rem 1.05rem;cursor:pointer;color:var(--paper);white-space:nowrap;transition:background .25s,border-color .25s}
+.act{display:inline-block;font:600 1rem/1.3 Figtree,system-ui,sans-serif;padding:.7rem 1.3rem;text-decoration:none}
+header button:hover,.lleno,.act:hover{background:var(--rasp);border-color:var(--rasp)}
+#menu{display:none}
+
+main{position:relative;z-index:1;pointer-events:none}
+section{position:relative;min-height:115vh;display:flex;align-items:center;padding:18vh clamp(1.1rem,6vw,7rem);margin-bottom:85vh}
+section:last-child{margin-bottom:0;min-height:125vh}
+section.r{justify-content:flex-end}
+.txt{position:relative;width:min(34rem,42vw);pointer-events:auto;opacity:0;transform:translateY(2.2rem);transition:opacity .8s,transform 1.1s cubic-bezier(.16,.9,.25,1)}
+.txt.in{opacity:1;transform:none}
+/* penumbra de lectura: oscurece ese lado de la escena, sin tarjeta */
+section:not(#inicio)::before{content:"";position:absolute;z-index:-1;inset:-14vh auto -14vh 0;width:min(66vw,64rem);pointer-events:none;background:linear-gradient(90deg,rgba(20,14,24,.9),rgba(20,14,24,.8) 45%,rgba(20,14,24,.42) 74%,rgba(20,14,24,0));-webkit-mask:linear-gradient(transparent,#000 26vh,#000 calc(100% - 26vh),transparent);mask:linear-gradient(transparent,#000 26vh,#000 calc(100% - 26vh),transparent)}
+section.r:not(#inicio)::before{left:auto;right:0;transform:scaleX(-1)}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,4vw,3.25rem);margin-bottom:1.2rem}
+.txt p{margin:0 0 .85rem}.txt ul{margin:0 0 1rem;padding:0;list-style:none}
+.txt li{margin:0 0 .6rem;padding-left:1.15rem;position:relative}
+.txt li::before{content:"";position:absolute;left:0;top:.68em;width:.42rem;height:.42rem;border-radius:50% 50% 50% 0;background:var(--rose);transform:rotate(-45deg)}
+.txt b{font-weight:600;color:#fff}
+.meta{color:var(--soft)}.fun{color:var(--rose)}
+.txt a{overflow-wrap:anywhere}
+.lleno:hover{background:#cf4163;border-color:#cf4163}
+.hito{font:400 1.45rem/1.25 var(--serif);color:var(--rose);margin:1.3rem 0 .9rem!important}
+.vias{font-size:1.2rem}
+
+#inicio{min-height:100vh;min-height:100svh;padding-block:7rem 5rem}
+.hero{max-width:31rem;animation:sube 1.4s .15s cubic-bezier(.16,.9,.25,1) backwards;pointer-events:auto;position:relative}
+.hero::before{content:"";position:absolute;z-index:-1;inset:-8rem -12rem;background:radial-gradient(closest-side,rgba(38,20,48,.6),rgba(38,20,48,0))}
+@keyframes sube{from{opacity:0;transform:translateY(1.5rem)}}
+h1{font-size:clamp(2.7rem,6.2vw,5.4rem);line-height:.98;margin-bottom:1.3rem}
+.hero p{font-size:1.15rem;margin:0 0 .7rem;max-width:25rem}.hero .act{margin-top:1rem}
+
+#tip{position:fixed;z-index:6;left:0;top:0;padding:.4rem .85rem;border-radius:99px;background:var(--paper);color:var(--night);font-weight:600;font-size:.92rem;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+#tip.on{opacity:1}
+
+dialog{border:0;padding:0;color:var(--paper);background:#211a27;border-radius:18px;max-width:calc(100vw - 2rem);max-height:calc(100dvh - 2rem);overflow:auto}
+dialog::backdrop{background:rgba(15,10,18,.78)}
+#indice{width:26rem;padding:1.6rem}
+#indice ol{list-style:none;margin:0 0 1.2rem;padding:0}
+#indice li a{display:flex;justify-content:space-between;align-items:baseline;padding:.55rem 0;color:var(--paper);text-decoration:none;font:400 1.6rem/1.2 var(--serif)}
+#indice li a:hover{color:var(--rose)}
+#indice small{font:500 .95rem Figtree;color:var(--soft);font-variant-numeric:tabular-nums}
+#indice form{display:inline-block;margin-left:.6rem}
+#juego{width:min(960px,calc((100dvh - 9rem)*4/3))}
+#pix{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated;touch-action:manipulation;cursor:pointer}
+.pie{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;padding:.9rem 1.1rem}.pie p{margin:0 auto 0 0;flex:1 1 16rem;color:var(--soft)}
+
+/* CV en texto: página propia, clara y lista para imprimir */
+#curriculum{display:none;max-width:50rem;margin:6.5rem auto 4rem;padding:clamp(1.6rem,5vw,3.6rem);background:#fffaf6;color:#2a2230;border-radius:6px;line-height:1.55}
+.flat #curriculum{display:block}
+.flat main,.flat #gl,.flat #tip,.flat .hora,.flat nav,.flat #menu{display:none!important}
+.flat header>.modo{display:block!important}
+.flat header{position:absolute}
+#curriculum h1{font-size:clamp(2.1rem,6vw,3.1rem);margin-bottom:.5rem}
+#curriculum h2{font-size:1.4rem;margin:2rem 0 .7rem;padding-bottom:.35rem;border-bottom:2px solid var(--rasp);color:var(--rasp)}
+#curriculum h3{font:600 1.06rem/1.35 Figtree,system-ui,sans-serif;margin:.9rem 0 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem}
+#curriculum h3 span,#curriculum .meta{font-weight:400;color:#6a5c6b}
+#curriculum p{margin:0 0 .7rem}#curriculum .meta{margin:.1rem 0 .5rem}
+#curriculum .puesto{font-size:1.15rem;font-weight:600}
+#curriculum a{color:var(--rasp);overflow-wrap:anywhere}
+#curriculum ul{margin:0;padding-left:1.15rem}#curriculum li{margin:.25rem 0}#curriculum li::marker{color:var(--rasp)}
+#curriculum dl{display:grid;grid-template-columns:10rem 1fr;gap:.4rem 1rem;margin:0}#curriculum dt{font-weight:600}#curriculum dd{margin:0}
+#curriculum .act{color:#fff}
+
+@media(max-width:1080px){nav{display:none}#menu{display:block}header>.modo{display:none}}
+@media(max-width:819px){
+ header{gap:1rem;background:linear-gradient(rgba(23,19,27,.96),rgba(23,19,27,.86) 58%,rgba(23,19,27,0))}
+ section{min-height:0;padding:62vh 1.1rem 14vh;margin-bottom:60vh;display:block}
+ section:last-child{min-height:0;margin:0;padding-bottom:9vh}
+ .txt{width:auto}
+ section:not(#inicio)::before{inset:50vh 0 0!important;width:auto;transform:none!important;-webkit-mask:none;mask:none;background:linear-gradient(rgba(20,14,24,0),rgba(20,14,24,.86) 14vh,rgba(20,14,24,.86) calc(100% - 9rem),rgba(20,14,24,0))}
+ #inicio{min-height:100svh;padding:0 1.1rem 7vh;display:flex;align-items:flex-end}
+ .hero::before{inset:-6rem -1.1rem -12vh;background:linear-gradient(rgba(23,14,30,0),rgba(23,14,30,.78) 55%)}
+ .hero p{font-size:1.08rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
+@media print{
+ @page{margin:14mm}
+ html,body{background:#fff!important}
+ header,main,#gl,#tip,dialog,.nover{display:none!important}
+ #curriculum{display:block!important;margin:0;padding:0;max-width:none;font-size:10pt;line-height:1.4;background:#fff}
+ #curriculum h1{font-size:22pt}#curriculum h2{font-size:13pt;margin:1rem 0 .4rem;break-after:avoid}#curriculum h3{break-after:avoid;margin-top:.5rem}#curriculum li{break-inside:avoid}
+}
+
+@media(max-width:480px){.hora{display:none}}
+@media(max-width:560px){#curriculum dl{grid-template-columns:1fr;gap:0}#curriculum dd{margin-bottom:.6rem}#curriculum{margin:5.5rem 0 0;border-radius:0}}

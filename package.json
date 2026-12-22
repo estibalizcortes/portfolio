@@ -1,0 +1,12 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio de Estíbaliz Cortés: una habitación 3D sobre el río de Sevilla",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --legal-comments=eof --outfile=app.js",
+    "start": "esbuild src/main.js --bundle --format=iife --target=es2020 --outfile=app.js --servedir=. --serve=4173"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.28.1" }
+}
