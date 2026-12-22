@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 :root{--night:#17131b;--paper:#fff3ea;--soft:#dccbd0;--rasp:#b3304f;--rose:#ffb3c1;--serif:"Young Serif",Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--night);overflow-x:clip;scrollbar-color:#6a4a58 transparent}
@@ -68,7 +69,7 @@ dialog::backdrop{background:rgba(15,10,18,.78)}
 #curriculum{display:none;max-width:50rem;margin:6.5rem auto 4rem;padding:clamp(1.6rem,5vw,3.6rem);background:#fffaf6;color:#2a2230;border-radius:6px;line-height:1.55}
 .flat #curriculum{display:block}
 .flat main,.flat #gl,.flat #tip,.flat .hora,.flat nav,.flat #menu{display:none!important}
-.flat header>.modo{display:block!important}
+.flat header>.modo:not([hidden]){display:block!important}
 .flat header{position:absolute}
 #curriculum h1{font-size:clamp(2.1rem,6vw,3.1rem);margin-bottom:.5rem}
 #curriculum h2{font-size:1.4rem;margin:2rem 0 .7rem;padding-bottom:.35rem;border-bottom:2px solid var(--rasp);color:var(--rasp)}
@@ -81,7 +82,7 @@ dialog::backdrop{background:rgba(15,10,18,.78)}
 #curriculum dl{display:grid;grid-template-columns:10rem 1fr;gap:.4rem 1rem;margin:0}#curriculum dt{font-weight:600}#curriculum dd{margin:0}
 #curriculum .act{color:#fff}
 
-@media(max-width:1080px){nav{display:none}#menu{display:block}header>.modo{display:none}}
+@media(max-width:1080px){nav{display:none}#menu{display:block}header>.modo:not([hidden]){display:none}}
 @media(max-width:819px){
  header{gap:1rem;background:linear-gradient(rgba(23,19,27,.96),rgba(23,19,27,.86) 58%,rgba(23,19,27,0))}
  section{min-height:0;padding:62vh 1.1rem 14vh;margin-bottom:60vh;display:block}

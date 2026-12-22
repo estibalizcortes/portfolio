@@ -25,9 +25,11 @@ const K=[
  {p:[-1.5,1.62,3.3],l:[-2.75,1.22,.8],f:32,s:-.2,a:.8},{p:[-2.0,1.4,2.5],l:[-2.72,1.28,.8],f:32,s:-.2,a:.8},
  {p:[3.1,1.6,1.3],l:[3.38,1.4,-2.5],f:36,s:.19,a:.5},{p:[3.38,1.62,-1.75],l:[3.55,1.95,-8],f:44,s:.13,a:.12}
 ].map(k=>({p:V3(...k.p),l:V3(...k.l),f:k.f,s:k.s,a:k.a}));
+// Tope de avance por tramo: cuanto más lejos o más giro, más despacio (unos 4 m/s de cámara)
+const TOPE=K.slice(1).map((b,i)=>{const a=K[i],w=a.p.distanceTo(b.p)+1.6*a.l.clone().sub(a.p).angleTo(b.l.clone().sub(b.p));return clamp(4/(1.875*w*(i===2?2.4:i===14?2.2:1)),.62,1.6)});
 const HIT=[['sobremi',[.75,1.1,-2],[1.4,.8,.6]],['tecnologias',[-1.5,1,-2.05],[1.6,.8,.8]],['experiencia',[2.15,1.75,-1.9],[.85,1.1,.85]],['fitona',[2.7,1.2,.7],[.7,.9,.6]],['formacion',[-3.3,1.2,-2.25],[1.1,2.4,.5]],['aficiones',[-2.75,1.2,.8],[1.1,1.4,.6]],['contacto',[3.4,1.1,-2.5],[.95,2.2,.25]]];
 
-let q=0,qt=0,fly=null,flat=false,running=false,playing=false;
+let q=0,qs=0,qt=0,fly=null,flat=false,running=false,playing=false;
 const pose={p:V3(),l:V3(),f:30,s:0,a:0,T:0};
 const ease=u=>smootherstep(u,0,1);
 
@@ -41,9 +43,9 @@ function measure(){ // posición de lectura -> fotograma clave continuo
   return K.length-1;
 }
 function poseAt(v,o){
-  const i=clamp(Math.floor(v),0,K.length-2),gap=i%2===1,a=K[i],b=K[i+1],r=clamp((v-i)*(i===2?3.6:i===14?2.2:1),0,1),u=gap?ease(r):r*r*(3-2*r);
+  const i=clamp(Math.floor(v),0,K.length-2),gap=i%2===1,a=K[i],b=K[i+1],r=clamp((v-i)*(i===2?2.4:i===14?2.2:1),0,1),u=gap?ease(r):r*r*(3-2*r);
   o.p.lerpVectors(a.p,b.p,u);o.l.lerpVectors(a.l,b.l,u);
-  if(gap){const d=a.p.distanceTo(b.p),k=Math.sin(Math.PI*u);o.p.z+=k*Math.min(2.4,d*.42);o.p.y+=k*.12*d*.4;}
+  if(gap){const d=a.p.distanceTo(b.p),k=Math.sin(Math.PI*u);o.p.z+=k*Math.min(.9,d*.16);o.p.y+=k*.02*d;}
   o.f=lerp(a.f,b.f,u);o.s=lerp(a.s,b.s,u);o.a=lerp(a.a,b.a,u);o.T=(i>>1)+(gap?u:0);return o;
 }
 
@@ -55,7 +57,7 @@ function goTo(id,push=true){
   const anchor=mobile()||id==='inicio'?s:($('.txt',s)||s);
   const r=anchor.getBoundingClientRect(),y=scrollY+r.top-(mobile()?0:Math.max(110,(innerHeight-r.height)/2));
   scrollTo({top:Math.max(0,y),behavior:'instant'});
-  qt=measure();if(far)q=qt;
+  qt=measure();if(far)q=qs=qt;
   if(push)try{history.replaceState(null,'','#'+id)}catch{}
 }
 
@@ -65,7 +67,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 $('#imprimir').onclick=()=>print();
 $('#menu').onclick=()=>dlg.showModal();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 const tb=$$('.modo');
-function setFlat(v,keep){flat=v;body.classList.toggle('flat',v);if(v)body.classList.add('ready');tb.forEach(b=>b.textContent=v?'Volver a la habitación':'CV en texto');if(!keep)scrollTo(0,0);if(!v&&!running)boot();qt=q=measure()}
+function setFlat(v,keep){flat=v;body.classList.toggle('flat',v);if(v)body.classList.add('ready');tb.forEach(b=>b.textContent=v?'Volver a la habitación':'CV en texto');if(!keep)scrollTo(0,0);if(!v&&!running)boot();qt=qs=q=measure()}
 tb.forEach(b=>b.onclick=()=>{if(dlg.open)dlg.close();setFlat(!flat);try{history.replaceState(null,'',flat?'#cv':'#inicio')}catch{}});
 const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'-8% 0px -8% 0px'});
 $$('.txt').forEach(t=>io.observe(t));
@@ -77,6 +79,8 @@ function boot(){
   running=true;
   // gráficas integradas y móviles: sin profundidad de campo y con menos muestras
   const gi=r.getContext(),dbg=gi.getExtension('WEBGL_debug_renderer_info'),gpu=dbg?gi.getParameter(dbg.UNMASKED_RENDERER_WEBGL):'';
+  // Sin GPU real (robots de buscadores, equipos sin aceleración) el 3D bloquearía la página: se muestra el CV.
+  if(/SwiftShader|llvmpipe|Basic Render/i.test(gpu)){r.dispose();r.forceContextLoss();setFlat(true,true);tb.forEach(b=>b.hidden=true);body.classList.add('ready');return}
   const lite=mobile()||/Intel|Radeon\(TM\) (Graphics|\d+M)|Vega|Mali|Adreno|PowerVR|SwiftShader|Basic Render/i.test(gpu);
   r.toneMapping=THREE.ACESFilmicToneMapping;r.shadowMap.enabled=true;r.shadowMap.autoUpdate=false;r.shadowMap.type=THREE.PCFSoftShadowMap;
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.02,200);
@@ -153,16 +157,16 @@ function boot(){
 
   const tmp={p:V3(),l:V3()},cur={p:V3(),l:V3()},clock=$('#hora');
   let last=performance.now(),slow=0,n=0,artP=0,D,intro=calm||location.hash.length>1?1:0,wIn=0,hud=-1,prevP=V3();
-  qt=q=measure();
+  qt=qs=q=measure();
 
   function frame(now){
     requestAnimationFrame(frame);
     const raw=Math.min(.1,(now-last)/1000);last=now;if(flat||document.hidden)return;
     const dt=Math.min(.05,raw);t+=dt;n++;
-    qt=measure();q=calm?qt:q+(qt-q)*(1-Math.exp(-dt*4.2));
+    qt=measure();{const e=calm?1:1-Math.exp(-dt*3.4);qs+=(qt-qs)*e;const lag=Math.abs(qs-q),m=calm?99:TOPE[clamp(Math.floor(q),0,TOPE.length-1)]*Math.max(1,lag)*dt;q+=clamp((qs-q)*e,-m,m)} // doble suavizado: arranca y frena sin tirones
     poseAt(q,pose);
-    if(fly){fly.t+=dt/(calm?.01:1.7);const u=ease(clamp(fly.t,0,1)),d=fly.p.distanceTo(pose.p),k=Math.sin(Math.PI*u);
-      pose.p.lerpVectors(fly.p,pose.p,u);pose.p.z+=k*Math.min(2.6,d*.4);pose.l.lerpVectors(fly.l,pose.l,u);for(const x of['f','s','a','T'])pose[x]=lerp(fly[x],pose[x],u);if(fly.t>=1)fly=null}
+    if(fly){fly.t+=dt/(calm?.01:2.6);const u=ease(clamp(fly.t,0,1)),d=fly.p.distanceTo(pose.p),k=Math.sin(Math.PI*u);
+      pose.p.lerpVectors(fly.p,pose.p,u);pose.p.z+=k*Math.min(1.1,d*.16);pose.l.lerpVectors(fly.l,pose.l,u);for(const x of['f','s','a','T'])pose[x]=lerp(fly[x],pose[x],u);if(fly.t>=1)fly=null}
     if(intro<1){intro=Math.min(1,intro+raw/4.2);const u=1-Math.pow(1-intro,3);pose.p.z+=(1-u)*15;pose.p.y+=(1-u)*5;pose.l.y+=(1-u)*2.2}
     D=dayAt(pose.T,D);
 
@@ -211,7 +215,7 @@ function boot(){
 
     // óptica
     if(fx.dof){const u=fx.dof.uniforms;u.focus.value=lerp(u.focus.value,ins?.55:dist,1-Math.exp(-dt*6));u.ap.value=pose.a*1.25}
-    const G=fx.grade.uniforms;G.uT.value=t%50;G.vel.value=vel;G.fade.value=calm?0:Math.pow(1-Math.min(1,intro*3),2);fx.bloom.strength=.22+D.star*.3+wIn*.15;
+    const G=fx.grade.uniforms;G.uT.value=t%50;G.vel.value=vel*.3;G.fade.value=calm?0:Math.pow(1-Math.min(1,intro*3),2);fx.bloom.strength=.22+D.star*.3+wIn*.15;
     fx.comp.render(dt);
 
     // reloj e índice
